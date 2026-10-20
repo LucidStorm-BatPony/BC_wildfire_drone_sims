@@ -1,99 +1,67 @@
-# BC Wildfire Drone Network — Season-Scale Simulations
+# BC Wildfire Drone Network — Calibrated Season Simulations
 
-Monte Carlo simulations of the economics and tactics of a heavy-lift firefighting
-drone network in British Columbia, modelled on the published performance of the
-ACC Innovation Thunder Wasp class of aircraft (350–400 kg payload, autonomous
-water pickup, night and smoke capable) and calibrated against BC Wildfire Service
-outcomes.
+![Backtest: model bands vs eleven real seasons](backtest_v3.png)
 
-**Author:** Ben Watson ("Lucid") — Independent Researcher, Salmon Arm, BC
-**Contact:** ben.watson.research@proton.me
-**Date:** August 2026
+**Question:** what does a network of heavy-lift firefighting drones (350–400 kg payload, night- and smoke-capable) cost, and what does it return across a British Columbia fire season, on one Interior zone — the Shuswap/Thompson, Adams Lake to Kelowna?
 
-This is unaffiliated work: no vendor, agency, or investor relationship. The code
-is published so that every number in the accompanying briefs can be checked
-rather than believed — and re-run against your own cost figures and fire-history
-data. If you work in wildfire operations, prescribed fire, or drone fire
-programs and want the models calibrated to your data, get in touch.
+**Answer, as of v3 (September 2026), on eleven real seasons 2015–2025:** a twelve-base, four-aircraft network returns about **+$17M per season at the median against ~$30M to run — roughly 1.6×**, with a 14% chance of a losing year and a worst decile of −$9M. In campaign years (2021, 2023 class) it returns on the order of 9×. **Under pessimistic capex/ops assumptions it loses money; under optimistic ones it clears $90M with no losing years.** The sign is decided by three numbers this model does not own: real capital cost per aircraft, real operating cost per aircraft, and the value of a prescribed-fire hectare.
 
-![Wind-day megafire exposure vs sniffer configuration](sniffer_exposure.png)
-*A ~$200 CO/VOC sensor pod on night patrol cuts simulated wind-day megafire exposure from 73% to 2% — the highest value density of any component in the system (`sniffer_patrol_sim.py`).*
+An earlier version of this work claimed ~4× and +$107M. Calibration against 50 years of provincial fire data and twelve years of station weather took that number away. That revision is the most important thing in this repository.
 
-## Headline findings
+## What the calibration changed
 
-- Bulk water is the wrong axis: drones lose to conventional aviation on $/litre
-  and win on **response time** (suppression cost is violently convex in fire
-  size) and on flying at **night and in smoke**, when crewed aviation is
-  grounded or degraded.
-- Season-optimal network on the modelled zone: **12 bases × 4 aircraft**
-  (~48 airframes), returning roughly **4× its ~$29M/season cost**. Squad depth
-  beyond 4 looks good fire-by-fire but almost never binds at season scale.
-- A deliberate-overkill dispatch doctrine ("double-tap" + earliest-deadline-
-  first) cuts escalations ~60% and halves total drops. 24 aircraft hold a
-  replay of the July 2026 lightning siege; 72 are unbreakable at 4× the worst
-  BCWS warning level.
-- The highest-value component in the system costs about **$200**: a CO +
-  wood-VOC gas-sensing pod for night patrol, cueing IR to find smoldering
-  holdover fires before they flare on wind days (the Bush Creek East
-  mechanism). Simulated wind-day megafire exposure drops from >70% to low
-  single digits.
-- The same aircraft holding **prescribed-burn perimeters** roughly double the
-  number of eligible burn days and could secure ~17,000 ha of prescribed and
-  cultural fire per season on one zone — several times the current provincial
-  program — converting basing from a cost line into standing infrastructure.
-- Doctrine target: **zero unchosen fire**, not zero fire.
+| Finding | Before (v1/v2, synthetic seasons) | After (v3, real data) |
+|---|---|---|
+| Conventional escape rate | ~19–22% (provincial framing) | 4–8% typical, regime-mixture; 0.4–15.6% observed |
+| Wind days per season | 3 | 28–53 real gust ≥50 km/h days; megafire = *coincidence* of wind × heat × drought × armed inventory |
+| Campaign-fire mechanisms | 1 (wind day) | 3: wind-coincidence (2023), drought-persistence (2021 heat dome), routine escape |
+| Headline ROI | ~4× | ~1.6× central; sign flips across brackets |
+| Rx burn program | valuable add-on | **load-bearing** — without it the network loses money at the median |
+| Detection stack ($200 sniffer + scouts) | "worth more than doubling the fleet" | catastrophe insurance: ~$2M at median, **~$31M in the worst decile** |
+| Fleet depth | 12×4 optimal, 12×6 marginal | 12×4 ≈ 9×4; 12×6 dominated in every corner |
 
-![Season-scale economics](season_economics.png)
-*Left: suppression cost convexity — the network's case is intercepting fires in the green window. Right: season net value by configuration from `unified_season_sim.py`; hatched region is network cost. Figures generated by make_figure.py and make_sniffer_figure.py (requires matplotlib).*
+## What survived calibration
 
-## Repository contents
+- Suppression cost is violently convex in fire size, so the network's value is **response time**, not $/litre — it loses to helicopters on volume and wins on the first hours, at night, in smoke.
+- **Inventory doctrine:** you cannot predict which of forty wind days is the loaded one. Armed inventory — active escapes plus undetected holdovers — must be held at zero across *all* of them. Bush Creek East (Aug 17 2023: 60 km/h, 37°C, 0 mm) was not even that year's windiest day.
+- **The burn program sizes the bases.** Suppression sizes the aircraft; the shoulder-season prescribed-fire capacity (~12,500 ha/season modelled) is what makes the standing infrastructure pay.
+- **Detection is insurance, not income.** Cheap, near-worthless in ordinary seasons, decisive in the worst decile.
+- **Line defense is binary.** Ember-screen capacity is a phase transition (~5.8 spots/hour/aircraft); a line is defended or it isn't.
+- **Herding fire with rotor wash does not work** (negative result); miss-generation and fork-picking survive as narrow tactics.
 
-| File | What it models |
+## Known weaknesses
+
+1. **The catastrophic tail is thin.** 2021 (135,000 ha real) sits above the model's P90 (~76k); even conditioned on its known escape regime the model reaches only ~94k. The heat-dome class is under-generated ~1.4×.
+2. **Ordinary-year medians run high** (2–4×). Bands contain reality; medians are pessimistic about quiet years. Together with (1), the network's median value is probably slightly optimistic and its P95 slightly pessimistic.
+3. **Zone boundary truncation.** 2017's Elephant Hill (192,000 ha) burned just outside the box; the model's 2017 median is "right about the weather, wrong about the box."
+4. **Eleven years is eleven years.** Constants were tuned to bracket 10/11 seasons and then locked; further tuning would fit noise.
+5. **WUI damage is a pure tail term** (median $0, mean ~$32M, P95 ~$199M). It owns the P95 and the moral argument, not the median.
+6. Aircraft capex ($1.0–2.7M) and ops ($120–400K/yr) are estimates awaiting vendor correction. Prescribed-fire value ($1,000–7,000/ha) is triangulated from US/Australian literature and flagged. See [ASSUMPTIONS.md](ASSUMPTIONS.md).
+
+## Files
+
+| File | What it is |
 |---|---|
-| `staging_simulation.py` | Dispatch/staging economics: base count × squad depth sweep, escape rates, coverage-gap decomposition (night/smoke/remote), ROI by configuration. |
-| `pincer_containment_sim.py` | Anchor-and-flank containment of established fires; day-only vs 24/7 head-ROS ceilings; squad-size quanta. |
-| `siege_capacity_sim.py` | Lightning-siege queueing: kill-cliff (drops-to-extinguish vs fire age), double-tap + EDF doctrine, network breaking points. |
-| `holdover_patrol_sim.py` | Sleeper-fire seeding by lightning barrages; wind-day flare exposure with and without night IR patrol. |
-| `sniffer_patrol_sim.py` | Night plume physics (stable boundary layer, drainage channeling), gas-sensor detection ranges, fused nose+IR patrol performance, dual-species threshold sensitivity. |
-| `burnbox_sim.py` | Prescribed-burn perimeter holding: slop-over vs wind, safe-wind ceiling vs holding force, burnable-days multiplier. |
-| `unified_season_sim.py` | Full April–October season composing all layers; configuration × sensor × burn-program sweep; season-optimal network. |
+| `unified_season_sim_v3.py` | The season model. `--backtest` reproduces the figure's numbers; `--brackets` runs pessimistic/optimistic corners. |
+| `calibrated_components.py` | Fitted pieces: regime-mixture escape rate, two-class fire sizes, coincidence wind model, real ignition loader. Imported by v3. |
+| `calib_escape.py` / `calib_sizetail.py` / `calib_weather.py` | The three calibrations against real data. Run each to see the fits and their failures. |
+| `backtest.py`, `make_backtest_figure.py` | Backtest harness and the header figure. |
+| `data/incidents.csv` | 32,621 BC Wildfire Service fires 1950–2025 in the zone box (−120.4…−118.0, 49.8…51.8). |
+| `data/kamloops_daily_weather.csv` | Kamloops A (climate ID 1163781) daily tmax/precip/gust, 2015–2026, Environment Canada. |
+| `data/lakes.csv`, `data/watersheds.csv`, `data/perimeters.csv` | Spatial layers (BC Data Catalogue), not yet wired into the season model. |
+| `unified_season_sim_v2.py`, `unified_season_sim.py` | Earlier synthetic-season versions, kept for the record of what changed. |
+| `strike_chase_sim.py`, `two_tier_strike_chase_sim.py` | Lightning-strike chase: heavy-only doctrine, then scouts-sense/Wasps-shoot (matches kills for ~6% of the Wasp-hours). |
+| `ember_screen_sim.py`, `herding_sim.py` | Line defense as a phase transition (~5.8 spots/h/aircraft), and the herding negative result. |
+| `staging_simulation.py`, `pincer_containment_sim.py`, `siege_capacity_sim.py`, `holdover_patrol_sim.py`, `sniffer_patrol_sim.py`, `burnbox_sim.py`, `stove_confound_sim.py` | Component sims from which v1–v3 were composed. |
+| `ASSUMPTIONS.md` | Every load-bearing number, its source, its bracket, and which way its bias points. |
+| `docs/Calibrated_Case_Shuswap_Drone_Network.pdf` | The consolidated study (8 pp): the v3 result, how the zone burns, what the network changes, the burn program, the calibration story, assumptions. `make_study.py` rebuilds it. |
 
-Each script is standalone and prints its results. The two four-page technical
-briefs (staging economics; siege capacity and holdover doctrine) and a two-page
-summary are available on request.
+Run anything with `python3 <file>`; numpy only (matplotlib for figures). Every script prints its own results.
 
-## Running
+## Data sources
 
-Requires Python 3 and NumPy only.
+BC Wildfire Service historical incidents and perimeters via the BC Data Catalogue; Environment and Climate Change Canada daily climate data, station Kamloops A; published BCWS season statistics. Aircraft class parameters from public specifications of the Thunder Wasp / Fire Wasp class.
 
-```bash
-pip install numpy
-python staging_simulation.py
-```
+## Author
 
-Runtimes range from seconds to a few minutes (the unified season sim is the
-slowest). Each script sets its own RNG seed for reproducibility.
-
-## Calibration and honesty notes
-
-- Calibrated against public BC Wildfire Service figures: ~1,400 fires and 85%
-  held under 4 ha in recent seasons; provincial suppression costs $0.5–1B+;
-  the July 2026 lightning siege (~100 starts/24 h observed, warnings up to
-  150/day); ~15% of lightning fires holding over as multi-day smolders
-  (published fire-science literature).
-- The 2026 competitive baseline **includes** BCWS's expanding night-vision
-  helicopter program. The network's residual edge concentrates in heavy smoke
-  (where night-vision goggles cannot safely fly) and distributed response
-  time. Earlier versions of this work overstated the night gap; the current
-  numbers model against the improved baseline.
-- Load-bearing assumptions are flagged in-code and in the briefs, notably:
-  aircraft capital/ops costs (placeholders pending real vendor figures) and
-  the prescribed-fire treatment valuation ($2,500/ha).
-- These are strategic-scale models built to find structure (where value
-  concentrates, what doctrine wins, where returns diminish) — not operational
-  fire-behaviour prediction. Fire spread uses calibrated statistical
-  distributions, not physical fire modelling.
-
-## License
-
-MIT — use it, check it, break it, improve it. Attribution appreciated.
+Ben Watson (Lucid), independent researcher, Salmon Arm BC — ben.watson.research@proton.me. MIT licence.
