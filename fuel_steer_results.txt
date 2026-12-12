@@ -1,0 +1,26 @@
+
+=== spotting: none | treated area 10% of the approach for every break layout ===
+layout                   1st arr h  half h  reached INTENS lateral km burned ha
+none                          4.61    4.66     100%   1.00       0.20      1500
+perpendicular break           9.20    9.23     100%   1.01       0.22      1500
+oblique 30                    8.54    8.61     100%   0.94       0.14      1500
+oblique 45                    8.50    8.55     100%   0.98       0.10      1500
+oblique 60                    7.35    7.39     100%   0.99       1.48      1499
+chevron                       8.50    8.67     100%   0.92       0.00      1500
+corridor only                 3.57    4.12     100%   0.79       1.44      1500
+chevron + corridor            3.57    4.12     100%   0.78       1.44      1500
+oblique 45 + corridor         8.50    8.55     100%   0.98       0.10      1500
+
+=== spotting: heavy | treated area 10% of the approach for every break layout ===
+layout                   1st arr h  half h  reached INTENS lateral km burned ha
+none                          2.76    3.29     100%   1.00       0.30      1500
+perpendicular break           2.81    3.13     100%   0.98       0.38      1500
+oblique 30                    4.44    5.04     100%   0.93       0.51      1500
+oblique 45                    3.11    3.64     100%   0.90       0.31      1500
+oblique 60                    3.80    4.68     100%   0.89       0.66      1499
+chevron                       2.86    3.23     100%   0.99       0.19      1500
+corridor only                 2.49    3.05     100%   1.02       1.17      1500
+chevron + corridor            2.54    2.95     100%   0.91       1.13      1500
+oblique 45 + corridor         3.78    4.22     100%   0.99       0.53      1500
+
+(52 s)

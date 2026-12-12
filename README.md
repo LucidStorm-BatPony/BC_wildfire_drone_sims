@@ -29,6 +29,12 @@ An earlier version of this work claimed ~4× and +$107M. Calibration against 50 
 - **Line defense is binary.** Ember-screen capacity is a phase transition (~5.8 spots/hour/aircraft); a line is defended or it isn't.
 - **Herding fire with rotor wash does not work** (negative result); miss-generation and fork-picking survive as narrow tactics.
 
+## Tactics tested since v3 (October–December 2026)
+
+- **A maze, not patches, until embers fly.** Treated patches smaller than the front buy almost nothing. Staggered strips that leave no straight downwind path (a "burn maze") delay a front's arrival at a town by about 2 hours with 10% of the approach treated and about 6 hours with 20%, when there's no spotting. Heavy spotting cuts that to 1–2 hours, and extreme spotting erases every pattern (`fuel_pattern_sim.py`).
+- **Steering fails.** Oblique breaks and chevrons can move where a front first touches the far edge, but every layout still reaches the whole town, because the front is wider than the town. A fast-fuel corridor brings the fire to the town about an hour sooner (`fuel_steer_sim.py`).
+- **Wet the fuel, not the air.** Humidifying the air ahead of a front at the proposed rate slows it by a third at most, and crown fires keep crowning; about 1 mm/h of water landing on the fuel for two hours drops C-7, C-3 and grass to surface fire (`lake_line_check.py`). Built as a sprinkler band at Salmon Arm, on a hot, windy day it cuts the expected loss by about a quarter, drones alone by about a sixth, and both together by about three-eighths; embers carried past the band are the limit (`salmon_arm_defence_sim.py`).
+
 ## Known weaknesses
 
 1. **The catastrophic tail is thin.** 2021 (135,000 ha real) sits above the model's P90 (~76k); even conditioned on its known escape regime the model reaches only ~94k. The heat-dome class is under-generated ~1.4×.
@@ -52,9 +58,11 @@ An earlier version of this work claimed ~4× and +$107M. Calibration against 50 
 | `unified_season_sim_v2.py`, `unified_season_sim.py` | Earlier synthetic-season versions, kept for the record of what changed. |
 | `strike_chase_sim.py`, `two_tier_strike_chase_sim.py` | Lightning-strike chase: heavy-only doctrine, then scouts-sense/Wasps-shoot (matches kills for ~6% of the Wasp-hours). |
 | `ember_screen_sim.py`, `herding_sim.py` | Line defense as a phase transition (~5.8 spots/h/aircraft), and the herding negative result. |
+| `fuel_pattern_sim.py`, `make_fuel_pattern_figure.py`, `fuel_pattern_results.txt`, `fuel_pattern.png` | Treating fuel in patterns ahead of a town, on an arrival-time model of a front crossing a 5 km approach: patches smaller than the front buy almost nothing; staggered strips that leave no straight downwind path (a "burn maze") buy hours, until spotting jumps them. |
+| `fuel_steer_sim.py`, `make_fuel_steer_figure.py`, `fuel_steer_results.txt`, `fuel_steer.png` | Trying to steer a front around a town with oblique breaks, a chevron or a fast-fuel corridor (negative result): the front is wider than the town, and a fast corridor brings the fire sooner. |
 | `staging_simulation.py`, `pincer_containment_sim.py`, `siege_capacity_sim.py`, `holdover_patrol_sim.py`, `sniffer_patrol_sim.py`, `burnbox_sim.py`, `stove_confound_sim.py` | Component sims from which v1–v3 were composed. |
 | `cffdrs_port.py`, `validate_cffdrs_port.py` | Python port of the Canadian Forest Service's fire danger and behaviour equations (hourly FFMC, grass moisture, ISI, FBP spread and crowning), matched against every row of the cffdrs R package's own test tables. |
-| `lake_line_check.py`, `lake_line_results.txt`, `lake_line_check.png` | First check of the lake-fed line from `handoffs/` on the Bush Creek East afternoon: humidifying the air barely slows the front; about 1 mm/h of water landing on the fuel drops it to surface fire, and about 0.3 mm/h by day holds it there in prevention mode. |
+| `lake_line_check.py`, `lake_line_results.txt`, `lake_line_check.png` | First check of the lake-fed line from `handoffs/` on the Bush Creek East afternoon: humidifying the air at the proposed rate slows the front by a third at most, and crowns keep crowning; about 1 mm/h of water landing on the fuel drops it to surface fire, and about 0.3 mm/h by day holds it there in prevention mode. |
 | `wet_band_costing.py`, `wet_band_costing_results.txt` | What a wet band costs for an illustrative lake town (low / central / high, sourced unit costs), when it pays for itself, and the Korean spray-tower doses run through the same fire model. |
 | `salmon_arm_defence_sim.py`, `salmon_arm_defence_results.txt`, `salmon_arm_defence.png` | Salmon Arm with no new defence, drones alone, a wet band alone, or both, when a front reaches the town on a hot, windy day: the real near-town fire record, Kamloops winds, how deep a front gets into the band (FBP), embers past the band, the drones' wind limits, Salmon Arm's own water system for the cost, and loss multipliers for the season model. |
 | `handoffs/` | Working notes passed between voice calls and this repo. |

@@ -78,6 +78,9 @@ does not currently credit (conservative omission).
 | Night drainage dispersion | Pasquill class F, valley-capped | flat-terrain formulas hand-adapted | low-medium; flagged |
 | Sniffer detection thresholds | 20 ppb single / 8 ppb dual-species | sensor specs + background variability | medium; woodstove confounder quantified in `stove_confound_sim.py` |
 | Herding steering authority | ~10°/h full shoulder, saturating | flank/head ROS geometry | low; negative result robust to range tested |
+| Fuel-pattern spread shape | head : flank : back = 1 : 0.18 : 0.10 (length-to-breadth ~3), head 0.3 m/s | wind-driven surface run | medium |
+| Spread rate in treated fuel | 5% of untreated | thinned or recently burned ground | low-medium; the burn-maze result leans on it |
+| Fuel-pattern spotting distance | mean 100 / 300 / 1,500 m with the 2 / 8 / 20 spot classes | scenario classes | scenario, not prediction |
 
 ## 6. Known conservative omissions (model undervalues the network)
 
