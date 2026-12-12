@@ -55,6 +55,7 @@ An earlier version of this work claimed ~4× and +$107M. Calibration against 50 
 | `staging_simulation.py`, `pincer_containment_sim.py`, `siege_capacity_sim.py`, `holdover_patrol_sim.py`, `sniffer_patrol_sim.py`, `burnbox_sim.py`, `stove_confound_sim.py` | Component sims from which v1–v3 were composed. |
 | `cffdrs_port.py`, `validate_cffdrs_port.py` | Python port of the Canadian Forest Service's fire danger and behaviour equations (hourly FFMC, grass moisture, ISI, FBP spread and crowning), matched against every row of the cffdrs R package's own test tables. |
 | `lake_line_check.py`, `lake_line_results.txt`, `lake_line_check.png` | First check of the lake-fed line from `handoffs/` on the Bush Creek East afternoon: humidifying the air barely slows the front; about 1 mm/h of water landing on the fuel drops it to surface fire, and about 0.3 mm/h by day holds it there in prevention mode. |
+| `wet_band_costing.py`, `wet_band_costing_results.txt` | What a wet band costs for an illustrative lake town (low / central / high, sourced unit costs), when it pays for itself, and the Korean spray-tower doses run through the same fire model. |
 | `handoffs/` | Working notes passed between voice calls and this repo. |
 | `ASSUMPTIONS.md` | Every load-bearing number, its source, its bracket, and which way its bias points. |
 | `docs/Calibrated_Case_Shuswap_Drone_Network.pdf` | The consolidated study (8 pp): the v3 result, how the zone burns, what the network changes, the burn program, the calibration story, assumptions. `make_study.py` rebuilds it. |

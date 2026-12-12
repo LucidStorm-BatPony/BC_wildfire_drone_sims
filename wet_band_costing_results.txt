@@ -1,0 +1,43 @@
+THE WET BAND: what it costs (2025 CAD)
+Design: 300 m deep band; 1.0 mm/h landing against a fire, 0.3 mm/h by day for prevention; 70% of the spray lands; lift 200 m.
+One km of band at the active rate needs 119 L/s and about 0.54 MW of pumping.
+
+--- Illustrative town: 5 km of band, 2 km of it run at the active rate at once (zoned on the forecast wind), fed 3 km from the lake ---
+Design flow 238 L/s -> feed main about 348 mm; pumping about 1.1 MW (3 x 1 MW generator sets, one spare)
+                                           low     central        high
+sprinklers in the band                    0.8M        1.7M        4.6M
+feed main from the lake                   3.3M        8.7M       13.0M
+pump station                              2.6M        5.2M        7.8M
+generator sets                            0.4M        0.8M        1.3M
+TOTAL                                     7.1M       16.4M       26.8M
+per km of band                            1.4M        3.3M        5.4M
+Allowance of 50% for engineering and contingency is included in every line but the generators.
+
+--- The same town, if the band sits beside the lake (feed 0.5 km) ---
+TOTAL                                     4.3M        9.2M       15.9M
+
+--- Gravity-tank option: 10,286 m3 runs the 2 km active stretch for 12 h with no pumps ---
+new tank                                 15.4M       21.6M       27.8M
+A new tank costs more than the pumps it replaces; it pays only where a reservoir already sits above the band.
+
+--- Running costs ---
+A 3-day fire, 2 km active around the clock: 78 MWh, about 20,559 L of diesel ($38,035)
+Two weeks of prevention, all 5 km by day: 114 MWh, 90,000 m3 of water; diesel 29,982 L ($55,467) or grid $13,628
+
+--- Does it pay? Yearly cost (capital over 50 years at 4%, plus 1.5% upkeep) against damage it prevents ---
+Real anchors: Salmon Arm 1998 fire, 40 buildings destroyed, ~7,000 evacuated, >$10M to put out (BC Wildfire
+Service); Bald Range 2026, ~150 structures, >$300M insured (Insurance Bureau of Canada).
+Return period = how rarely a town-threatening fire can come and the band still pays for itself.
+cost corner   per year   prevents $25M   prevents $50M   prevents $150M
+low              0.44M   1 in   57 yr   1 in  114 yr   1 in  343 yr
+central          1.01M   1 in   25 yr   1 in   49 yr   1 in  148 yr
+high             1.65M   1 in   15 yr   1 in   30 yr   1 in   91 yr
+'Prevents' is damage avoided per event, after embers that cross the band; ESTIMATE. For scale, a 1998-size
+loss of 40 buildings is roughly $25-50M today; a Bald Range-size loss is $300M+.
+
+--- The Korean village system's doses, run through the same fire model (prior-art check) ---
+  40 km/h, 0.32 mm in the 40 min before the front: C7 / C3 / O1B 18a (was 39a) / 54a (was 117a) / 8s (was 208s)
+  40 km/h, 3.2 mm in the 40 min before the front: C7 / C3 / O1B 0s (was 39a) / 0s (was 117a) / 0s (was 208s)
+  60 km/h, 0.32 mm in the 40 min before the front: C7 / C3 / O1B 27a (was 44a) / 87a (was 125a) / 15s (was 220s)
+  60 km/h, 3.2 mm in the 40 min before the front: C7 / C3 / O1B 0s (was 44a) / 0s (was 125a) / 0s (was 220s)
+(s = surface, p = passive crown, a = active crown; head spread in m/min)
