@@ -1,0 +1,139 @@
+SALMON ARM TOWN DEFENCE: neither, drones alone, the wet band alone, or both
+
+--- 1. How often a front comes at the town (fire record 1919-2025) ---
+Fires of 1,000 ha or more whose perimeter came within ~15 km (rough equal-area edge):
+  1934    4,487 ha, edge ~10.9 km, to the S
+  1939    1,046 ha, edge ~12.4 km, to the N
+  1939    3,020 ha, edge ~12.6 km, to the NE
+  1973    7,172 ha, edge ~ 7.0 km, to the W
+  1998    2,499 ha, edge ~ 4.4 km, to the SW
+  1998    3,829 ha, edge ~ 7.2 km, to the SW
+  -> 4 fire years in 107 (1934, 1939, 1973, 1998); one (1998) reached the town
+  Three of the four came from the south-to-west side; 1939's were north, across the lake.
+Starts of 1,000 ha or more within 20 km (incident record from 1950): 1973 6,617 ha at 12 km (P); 1998 6,335 ha at 15 km (L); 2009 2,896 ha at 19 km (L)
+Threat rate used: low once in 100 years, central once in 50 years, high once in 27 years
+
+--- 2. The day it comes on: 166 hot, dry, windy days at Kamloops A (Jun-Sep, 30 C+, dry, gust 40+) ---
+  gust drones degraded (40-55)   123 days    74%
+  gust drones grounded (55+)      43 days    26%
+  median gust 48 km/h, highest 76
+
+--- 3. The band against the front (FBP; Bush Creek East afternoon; front arrives 16:00) ---
+How deep the front gets into the band, worst of C-7 / C-3 / grass, followed for 6 h. The band runs at
+1 mm/h landing from the warning on; 'prevention' = it was also running 0.3 mm/h by day through the spell.
+peak gust sustained  2 h warning     1 h     none  none, prevention on  2 h, 0.6 lands
+       40        27         21 m    35 m  through                 49 m           177 m
+       48        32         39 m    61 m  through                 73 m           279 m
+       55        37         65 m   100 m  through                116 m           428 m
+       64        43        120 m   177 m  through                232 m           730 m
+       76        51        190 m   313 m  through                422 m         through
+km/h. A 300 m band holds where the depth is under 300 m. 'through' = it crosses within minutes.
+'0.6 lands' = wind and evaporation cut the water landing from 1.0 to 0.6 mm/h.
+300 m holds with 2 h warning: every gust in the record
+300 m holds with 1 h warning: up to 72 km/h gusts
+300 m holds with no warning, prevention on: up to 68 km/h gusts
+
+--- 4. One threat event: loss by defence (central assumptions, 200,000 simulated events) ---
+             mean loss  vs today   P90 loss  P(>$100M)  flying days  grounded days
+none           $132.0M      100%    $296.8M      30.9%         100%           100%
+drones         $110.3M       84%    $248.1M      24.5%          66%           100%
+band            $97.2M       74%    $220.6M      22.3%          65%            82%
+both            $82.3M       62%    $187.2M      18.1%          41%            82%
+'flying days' = gust under 55 (74% of events); 'grounded' = 55+ (26%).
+The band works in 54% of events: front hits the banded stretch 70% x fuel wet enough to hold (warning or prevention) 95% x pumps and power run 95% x full scale behaves like the fuel model 85%.
+On grounded days, with both, 89% of what's left is embers landing in town and 11% is the front.
+
+--- 5. Per year: expected loss avoided (central assumptions) ---
+threat rate                     drones        band        both   band, given drones
+low (1 in 100 yr)                $0.2M       $0.3M       $0.5M                $0.3M
+central (1 in 50 yr)             $0.4M       $0.7M       $1.0M                $0.6M
+high (1 in 27 yr)                $0.8M       $1.3M       $1.8M                $1.0M
+Chance of at least one $100M+ loss in the next 50 years (central threat rate): none 27%, drones 22%, band 20%, both 17%
+
+--- 6. What Salmon Arm's band would cost (5 km placeholder, 2 km zoned active, 300 m deep) ---
+Active stretch needs 238 L/s (20.6 ML/day if run around the clock); prevention mode 179 L/s for 10 h (6.4 ML/day).
+A. Own lake intake, pumps and generators. Lift ~273 m (lake 347 m to a band around 620 m, just above Zone 5's 615 m reservoir), feed 3 km:
+                                         low   central      high
+   sprinklers                          $0.8M     $1.7M     $4.6M
+   feed main                           $3.3M     $8.7M    $13.0M
+   pumps                               $2.6M     $5.2M     $7.8M
+   generators                          $0.4M     $0.8M     $1.3M
+   TOTAL                               $7.1M    $16.4M    $26.8M
+   per year (50 yr at 4% + 1.5%)       $0.4M     $1.0M     $1.6M
+   Pumping ~1.3 MW at ~374 m of head: in practice two pump stages, as the City's own zones step up the hill.
+B. Through the City's drinking-water system: not for the active band.
+   The plant's realistic output is ~36 ML/day; hot days have reached 27.6 ML/day (record) and average 22 at the yearly peak,
+   leaving 8-14 ML/day spare against the band's 20.6. The band alone would empty all 17.34 ML of concrete storage in
+   ~20 h, the same storage the hydrants fight house fires from.
+C. Gravity from Metford Dam (567 m, 15.8 ML, the City's little-used unfiltered source): no pumps, no power.
+   15.8 ML runs the 2 km active stretch for ~18 h: one event per fill, no prevention mode.
+   Gravity has to cover the nozzles' 5 bar and the pipe's friction: 46 m over 3 km in the 348 mm main,
+   so the band must lie below ~470 m (below ~500 m with a 435 mm main, ~25% more pipe cost).
+   Metford is on East Canoe Creek, toward Canoe on the town's east side; 1998 came from the southwest.
+   Same pipe as A, no pumps or generators (a map of South Canoe decides whether it reaches):
+   TOTAL                               $4.1M    $10.4M    $17.6M
+   per year                            $0.3M     $0.6M     $1.1M
+
+--- 7. Does the band pay at Salmon Arm? (avoided loss per year minus cost per year, central costs) ---
+threat rate                   A alone  A + drones    C alone  C + drones
+low (1 in 100 yr)              $-0.7M      $-0.7M     $-0.3M      $-0.4M
+central (1 in 50 yr)           $-0.3M      $-0.5M      $0.0M      $-0.1M
+high (1 in 27 yr)               $0.3M       $0.0M      $0.6M       $0.3M
+Break-even (the band pays if a threat comes at least once in this many years):
+   A alone               low cost: 1 in  80   central cost: 1 in  34   high cost: 1 in  21
+   A on top of drones    low cost: 1 in  64   central cost: 1 in  28   high cost: 1 in  17
+   C alone               low cost: 1 in 130   central cost: 1 in  51   high cost: 1 in  30
+   C on top of drones    low cost: 1 in 105   central cost: 1 in  41   high cost: 1 in  24
+Not counted, all of which raise the value: evacuation, suppression, lives, business interruption,
+insurance premiums, and the prevention mode's effect on fires starting inside the band.
+
+--- 8. Band depth against drone capacity (handoff 4's trade) ---
+Loss per event as a share of today's. 0 m = no band (the drone columns are then drones alone).
+  depth  band alone  + 12 drones  + 3 drones  + 3, embers x3  cost A /yr
+    0 m        100%          84%         84%             94%       $0.0M
+  100 m         88%          73%         74%             82%       $0.5M
+  200 m         79%          66%         67%             73%       $0.8M
+  300 m         74%          62%         63%             67%       $1.0M
+  500 m         66%          56%         57%             61%       $1.5M
+With the repo's ember-screen spot rates, even 3 aircraft keep up on the days they can fly; the
+trade only bites if the town edge sees several times those rates.
+Each step deeper (band alone, lake-pumped, central): loss saved per event against added cost per year
+     0 -> 100 m: $15.7M per event for +$0.48M/yr; pays if a front comes once in 32 years or more often
+   100 -> 200 m: $11.8M per event for +$0.27M/yr; pays if a front comes once in 44 years or more often
+   200 -> 300 m: $ 7.2M per event for +$0.26M/yr; pays if a front comes once in 28 years or more often
+   300 -> 500 m: $10.1M per event for +$0.46M/yr; pays if a front comes once in 22 years or more often
+
+--- 9. What moves the answer (one assumption at a time; loss per event vs today) ---
+                                      drones   band   both  band given drones
+central                                  84%    74%    62%               21% cut
+front share 0.1 (embers do more)         82%    77%    64%               17% cut
+front share 0.35                         87%    69%    59%               27% cut
+drones reach 40% of ignitions            89%    74%    66%               23% cut
+drones reach 80% of ignitions            78%    74%    59%               20% cut
+heavy spotting 150 m                     84%    69%    59%               24% cut
+heavy spotting 500 m                     84%    77%    64%               19% cut
+extreme spotting 500 m                   84%    71%    59%               24% cut
+extreme spotting 2 km                    84%    75%    64%               19% cut
+extreme spotting from gust 45            84%    79%    66%               18% cut
+band covers 50% of approaches            84%    81%    68%               15% cut
+band covers 85%                          84%    68%    58%               26% cut
+full-scale trust 0.7                     84%    78%    66%               18% cut
+full-scale trust 0.95                    84%    70%    60%               24% cut
+no prevention mode                       84%    75%    64%               20% cut
+wind drift: 0.6 mm/h lands               84%    95%    80%                4% cut
+6 drones                                 84%    74%    62%               21% cut
+24 drones                                84%    74%    62%               21% cut
+embers x3, 6 drones                      87%    74%    64%               23% cut
+embers x3, 6 drones, refill at band      87%    74%    64%               23% cut
+head 4 km wide (band zones 2 km)         84%    87%    73%               11% cut
+no wind-loss link (rho 0)                73%    69%    50%               23% cut
+strong wind-loss link (rho 0.8)          89%    77%    69%               20% cut
+campaign days only (gust 50+)            95%    79%    75%               19% cut
+'band given drones' = extra loss the band removes when the drones are already there.
+
+--- 10. For the season model: loss multiplier on a town hit, by the day's peak gust ---
+gust            v3 drones   drones   band   both
+40-48 km/h           0.66    0.59   0.64   0.36
+48-55 km/h           0.76    0.70   0.65   0.44
+55- km/h             1.00    1.00   0.82   0.82
+v3 = unified_season_sim_v3's town-defence factor at a 4-deep base (1 - 0.6 x envelope x 0.65).

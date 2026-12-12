@@ -118,3 +118,36 @@ Constants introduced by the calibrated rebuild. The first block is fitted or loc
 | Campaign suppression + damage | $800/ha | — | — | Single value; should be bracketed |
 
 Known biases in v3 after locking: catastrophic tail ~1.4× thin (2021 under-generated even conditional on its regime); quiet-year medians 2–4× high. These pull the network's median value slightly up and its P95 slightly down.
+
+
+## 9. Wet band and town defence (added December 2026)
+
+Numbers behind `lake_line_check.py`, `wet_band_costing.py` and `salmon_arm_defence_sim.py`. Fire behaviour comes from the FBP System (`cffdrs_port.py`, matched to the cffdrs R package's test tables); the rest is sourced or bracketed judgement.
+
+| Quantity | Value | Basis | Bias direction |
+|---|---|---|---|
+| Active rate | 1 mm/h landing, from 2 h before the front | FBP on the Bush Creek East afternoon: C-7, C-3 and grass drop to surface fire up to 60 km/h | FBP was built on natural rain; sprinkled crown fuels are untested |
+| Prevention rate | 0.3 mm/h landing, 10:00–20:00 daily | same | same |
+| Band depth | 300 m | the front stops ~190 m in at the record 76 km/h gust with 2 h warning | margin thin if less water lands than designed |
+| Share of spray that lands | 70% | judgement | may be optimistic in strong wind; at 0.6 mm/h landing the band fails on windy days |
+| Peak gust ÷ sustained wind | 1.5 | judgement | lower ratio = deeper penetration |
+| Unit costs | Camrose 2025 mains and pumps, orchard sprinklers, generator quotes, ×1.5 allowance | sourced (see `wet_band_costing.py`) | municipal pipe rates may be low for ~37 bar of head |
+
+Town defence, Salmon Arm (one threat event = a front reaching the town's forest edge on a hot, windy Kamloops day):
+
+| Quantity | Low | Central | High | Bias direction |
+|---|---|---|---|---|
+| Threat rate | 1 in 100 yr | 1 in 50 | 1 in 27 | the record holds one such event (1998); the post-2017 trend is a judgement |
+| Loss per threat, today's defences | — | median $50M, P90 $300M | — | anchors: 1998 (40 buildings) and Bald Range 2026 (>$300M insured); net value scales with it |
+| Front's share of loss (rest is embers) | 0.1 | 0.2 | 0.35 | Fort McMurray: few homes lit by flame contact (Westhaver 2017) |
+| Mean ember landing distance, gust < 55 | 150 m | 300 m | 500 m | `ember_screen_sim.py` landing depth; the softest input |
+| Mean ember landing distance, gust 55+ | 500 m | 1 km | 2 km | judgement |
+| Share of ember ignitions a drone can reach | 0.4 | 0.6 | 0.8 | judgement (vents, attics and under-deck ignitions excluded) |
+| Band covers the front's approach | 0.5 | 0.7 | 0.85 | judgement; siting decides it |
+| Full scale behaves like the fuel model | 0.7 | 0.85 | 0.95 | needs the research burn |
+| Pumps and power run when called | — | 0.95 | — | own generators (Andong, 2025: a power cut stopped pumped water) |
+| Warning ≥ 2 h / ~1 h / none | — | 75% / 15% / 10% | — | judgement |
+| Prevention mode already running | 0 | 50% | — | judgement |
+| Windier days bring bigger losses (copula ρ) | 0 | 0.5 | 0.8 | judgement |
+
+Known biases: damage counts buildings only (undervalues both defences); one fuel day stands in for every event (37 °C, RH 13%, BUI 150), which is harsh, so the band's hold is if anything understated; winds are Kamloops A's, not Salmon Arm's; drone capacity uses the ember-screen spot rates, which may be low for a town edge (tested at three times).
